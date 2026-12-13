@@ -27,8 +27,17 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    a { color: var(--link); text-underline-offset: 0.18em; }
-    a:hover, a:focus-visible { color: var(--link-hover); }
+    a {
+      color: var(--text);
+      text-decoration: underline;
+      text-decoration-color: var(--faint);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: text-decoration-color 0.15s, color 0.15s;
+    }
+    a:hover, a:focus-visible { color: #fff; text-decoration-color: var(--text); }
+    a::after { content: " \2197"; font-size: 0.8em; color: var(--faint); }
+    a[href^="mailto:"]::after { content: none; }
     .skip-link {
       position: absolute;
       left: 12px;
