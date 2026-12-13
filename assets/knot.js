@@ -5,7 +5,7 @@
   var pre = document.getElementById('knot');
   if (!pre) return;
 
-  var COLS = 44, ROWS = 22, AY = 0.6, D = 3.2, SCALE = 1.3;
+  var COLS = 64, ROWS = 32, AY = 0.6, D = 3.2, SCALE = 1.5;
   var RAMP = ' .,-~:;=!*#$@';
   var TAU = Math.PI * 2;
   var INK = [215, 207, 191], BLUE = [142, 182, 255];
@@ -23,12 +23,12 @@
     var d = acc[0] * T[0] + acc[1] * T[1] + acc[2] * T[2];
     var N = norm([acc[0] - d * T[0], acc[1] - d * T[1], acc[2] - d * T[2]]);
     var B = [T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0]];
-    var r = 0.5, cv = Math.cos(v), sv = Math.sin(v);
+    var r = 0.36, cv = Math.cos(v), sv = Math.sin(v);
     return [c[0] + r * (cv * N[0] + sv * B[0]), c[1] + r * (cv * N[1] + sv * B[1]), c[2] + r * (cv * N[2] + sv * B[2])];
   }
 
   // Sample the surface once: positions, normals and the position along the strand (0..1).
-  var P = [], Nn = [], U = [], NU = 360, NV = 30, e = 1e-3;
+  var P = [], Nn = [], U = [], NU = 560, NV = 28, e = 1e-3;
   for (var i = 0; i < NU; i++) for (var j = 0; j < NV; j++) {
     var u = TAU * (i + 0.5) / NU, v = TAU * (j + 0.5) / NV;
     var p = tube(u, v), pu = tube(u + e, v), mu = tube(u - e, v), pv = tube(u, v + e), mv = tube(u, v - e);
@@ -46,12 +46,22 @@
     COLOURS.push('rgb(' + INK.map(function (c, k) { return Math.round(c + (BLUE[k] - c) * w); }).join(',') + ')');
   }
 
+  function rotX(a) { var c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+  function rotY(a) { var c = Math.cos(a), s = Math.sin(a); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
+  function rotZ(a) { var c = Math.cos(a), s = Math.sin(a); return [c, -s, 0, s, c, 0, 0, 0, 1]; }
+  function mul(A, B) {
+    var C = [];
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 3; c++)
+      C.push(A[r * 3] * B[c] + A[r * 3 + 1] * B[3 + c] + A[r * 3 + 2] * B[6 + c]);
+    return C;
+  }
+
   var lum = new Float32Array(COLS * ROWS), zbuf = new Float32Array(COLS * ROWS), col = new Int8Array(COLS * ROWS);
 
   function render(t) {
-    var A = 0.5 + t * 0.21, Bt = t * 0.5;
-    var cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(Bt), sB = Math.sin(Bt);
-    var m = [cB, 0, sB, sA * sB, cA, -sA * cB, -cA * sB, sA, cA * cB];
+    // Spin in the knot's own plane (z axis), with a gentle wobble about x and y
+    // so the over/under crossings show but the knot never turns edge-on.
+    var m = mul(mul(rotX(0.5 * Math.sin(t * 0.5)), rotY(0.45 * Math.sin(t * 0.37 + 1))), rotZ(t * 0.35));
     var K = COLS * SCALE;
     lum.fill(0); zbuf.fill(0); col.fill(-1);
     for (var k = 0; k < P.length; k += 3) {
