@@ -69,14 +69,25 @@
     .links a { color: var(--muted); }
     .links a:hover, .links a:focus-visible { color: var(--text); }
     h2 {
-      margin: 34px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 46px 0 14px;
       font-size: 0.95rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--link);
     }
+    h2::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(142, 182, 255, 0.45), rgba(142, 182, 255, 0));
+    }
+    .now { color: var(--link); white-space: nowrap; }
+    .now::before { content: "\25CF  "; font-size: 0.8em; }
     .item { margin: 0 0 16px; }
     .item p { margin: 0; }
-    .item .meta { color: var(--faint); font-size: 0.86rem; }
+    .item .meta { color: var(--faint); font-size: 0.86rem; line-height: 1.7; margin-top: 2px; }
     ul.plain { list-style: none; padding: 0; margin: 0 0 8px; font-size: 0.92rem; }
     ul.plain li { color: var(--muted); }
     details { margin: 0 0 10px; }
@@ -159,15 +170,15 @@
       <h2>projects</h2>
       <div class="item">
         <p>clustering techniques on medical data</p>
-        <p class="meta">r &middot; final-year project: benchmarking mixed-data clustering methods by simulation, then finding patient subgroups in nhanes &middot; in progress</p>
+        <p class="meta">r &middot; final-year project: benchmarking mixed-data clustering methods by simulation, then finding patient subgroups in nhanes &middot; <span class="now">in progress</span></p>
       </div>
       <div class="item">
         <p>neural network from scratch</p>
-        <p class="meta">c++ &middot; object-oriented feed-forward network trained by stochastic gradient descent and back-propagation, for nonlinear binary classification (e.g. spiral data), no ml libraries &middot; in progress</p>
+        <p class="meta">c++ &middot; object-oriented feed-forward network trained by stochastic gradient descent and back-propagation, for nonlinear binary classification (e.g. spiral data), no ml libraries &middot; <span class="now">in progress</span></p>
       </div>
       <div class="item">
         <p>chess bot</p>
-        <p class="meta">game-tree search and position evaluation &middot; just starting</p>
+        <p class="meta">game-tree search and position evaluation &middot; <span class="now">just starting</span></p>
       </div>
       <div class="item">
         <p>california housing price prediction</p>
