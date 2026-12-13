@@ -88,6 +88,15 @@
       color: var(--faint);
       font-size: 0.84rem;
     }
+    .knot {
+      margin: 0 0 18px;
+      font: inherit;
+      font-size: min(9.5px, calc(90vw / 34));
+      line-height: 1;
+      white-space: pre;
+      color: var(--text);
+      user-select: none;
+    }
     .cols > section > h2:first-child { margin-top: 0; }
     @media (min-width: 900px) {
       main { width: min(100%, 1040px); }
@@ -113,6 +122,7 @@
   <div class="wrap">
     <main id="content" class="cols">
       <section class="side">
+      <pre id="knot" class="knot" role="img" aria-label="A spinning trefoil knot drawn in ASCII characters"></pre>
       <h1>ibrahim</h1>
 
       <p>
@@ -220,5 +230,6 @@
       </section>
     </main>
   </div>
+  <script src="./assets/knot.js" defer></script>
 </body>
 </html>
