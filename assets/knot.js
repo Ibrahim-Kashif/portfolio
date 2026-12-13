@@ -5,7 +5,7 @@
   var pre = document.getElementById('knot');
   if (!pre) return;
 
-  var COLS = 56, ROWS = 24, AY = 0.6, D = 3.2;
+  var COLS = 44, ROWS = 22, AY = 0.6, D = 3.2, SCALE = 1.3;
   var RAMP = ' .,-~:;=!*#$@';
   var TAU = Math.PI * 2;
   var INK = [215, 207, 191], BLUE = [142, 182, 255];
@@ -52,7 +52,7 @@
     var A = 0.5 + t * 0.21, Bt = t * 0.5;
     var cA = Math.cos(A), sA = Math.sin(A), cB = Math.cos(Bt), sB = Math.sin(Bt);
     var m = [cB, 0, sB, sA * sB, cA, -sA * cB, -cA * sB, sA, cA * cB];
-    var K = COLS * 0.95;
+    var K = COLS * SCALE;
     lum.fill(0); zbuf.fill(0); col.fill(-1);
     for (var k = 0; k < P.length; k += 3) {
       var x = P[k], y = P[k + 1], z = P[k + 2];
